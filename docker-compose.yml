@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  postgres_db:
+    container_name: postgres_NAMA
+    image: postgres:15
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - db_network
+
+volumes:
+  pgdata:
+
+networks:
+  db_network:
+    driver: bridge
